@@ -1,0 +1,41 @@
+# CommerceFlow
+
+CommerceFlow is a production-style distributed backend learning project.
+
+Goal:
+Build a realistic backend system using Java, Spring Boot, Spring Cloud,
+PostgreSQL, Kafka, Redis, observability, security, testing and containerization.
+
+The project will be built incrementally.
+
+Initial phases:
+1. Config Server
+2. Eureka Discovery Server
+3. API Gateway
+4. Product Service
+5. Inventory Service
+6. Order Service
+7. Resilience
+8. Authentication
+9. Payment
+10. Kafka and event-driven flows# CommerceFlow
+
+CommerceFlow is a production-style distributed backend learning project.
+
+Goal:
+Build a realistic backend system using Java, Spring Boot, Spring Cloud,
+PostgreSQL, Kafka, Redis, observability, security, testing and containerization.
+
+The project will be built incrementally.
+
+Initial phases:
+1. Config Server
+2. Eureka Discovery Server
+3. API Gateway
+4. Product Service
+5. Inventory Service
+6. Order Service
+7. Resilience
+8. Authentication
+9. Payment
+10. Kafka and event-driven flows
