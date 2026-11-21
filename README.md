@@ -25,3 +25,8 @@ shared/application/profile configuration, Actuator health, and HTTP integration 
 
 See [Config Server learning guide](docs/config-server.md) for setup, runtime flow,
 configuration precedence, failure scenarios, and interview discussion points.
+
+Service discovery: standalone Eureka Server on port `8761`, with dashboard,
+health, and HTTP registration lifecycle tests. Config Server is not registered
+with Eureka; both infrastructure applications start independently.
+See [Eureka learning guide](docs/eureka-server.md) for startup and design decisions.

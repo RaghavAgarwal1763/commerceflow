@@ -36,6 +36,7 @@
 
     <modules>
         <module>infrastructure/config-server</module>
+        <module>infrastructure/eureka-server</module>
     </modules>
 
 </project>
