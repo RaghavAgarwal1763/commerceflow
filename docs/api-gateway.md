@@ -7,16 +7,15 @@ the gateway matches a route, discovers an instance, and proxies the request to i
 Config Server supplies settings, Eureka supplies instance locations, and Gateway
 forwards traffic. These responsibilities remain separate.
 
-This increment creates one explicit route for the next planned business service:
+The gateway has one explicit business route:
 
 | Incoming path | Target | Forwarded path |
 | --- | --- | --- |
 | `/api/products` or `/api/products/**` | `lb://product-service` | Unchanged |
 
-Query parameters are preserved. There is no prefix stripping: the future Product
-Service should expose `/api/products` itself. No Product Service exists yet;
-the gateway returns `503` for this route until discovery supplies an instance.
-We do not add routes for business services that have not been designed yet.
+The gateway preserves the path and query parameters. Product Service exposes
+`/api/products` directly. The gateway returns `503` until discovery supplies an
+instance. [Product Service setup](product-service.md)
 
 Automatic discovery route generation is disabled. Registering a service in Eureka
 does not automatically publish it through the gateway. Neither Config Server nor
@@ -79,8 +78,9 @@ Invoke-RestMethod http://localhost:8080/actuator/health
 curl.exe -i http://localhost:8080/api/products
 ```
 
-The products request currently returns `503`, not a dummy success response. The
-gateway should appear as `API-GATEWAY` in the Eureka dashboard after registration.
+The products request returns a catalog page once Product Service is registered and
+the gateway has refreshed its registry. The gateway appears as `API-GATEWAY` in
+the Eureka dashboard after registration.
 There is no dashboard at the gateway's `/` path. Gateway management route listing
 and refresh endpoints are not exposed; Actuator exposure is `health` and `info`.
 
@@ -133,8 +133,8 @@ Tests verify remote configuration loading; GET path/query preservation; POST met
 header, body, and status forwarding; upstream error preservation; unconfigured paths;
 health; and missing-instance `503`. They do not contact GitHub or an external Eureka.
 They do not claim to verify real Eureka auto-registration, propagation delays,
-multiple-instance balancing, or timed upstream failures. Real Product Service and
-discovery integration can be exercised when that service is implemented.
+multiple-instance balancing, or timed upstream failures. The Product Service guide
+describes how to verify the complete route with the real Eureka server.
 
 ## Interview discussion
 

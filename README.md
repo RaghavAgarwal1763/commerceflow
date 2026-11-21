@@ -33,6 +33,8 @@ See [Eureka learning guide](docs/eureka-server.md) for startup and design decisi
 
 API Gateway: WebFlux/Netty gateway on port `8080`, loading shared configuration
 from Config Server and using Eureka with Spring Cloud LoadBalancer for the explicit
-`/api/products/**` route. Product Service is not implemented yet, so this route
-returns `503` until an instance is registered. See the
-[API Gateway learning guide](docs/api-gateway.md) for setup, routing, and tests.
+`/api/products/**` route. See the [API Gateway learning guide](docs/api-gateway.md).
+
+Product Service owns the PostgreSQL catalog and supports product creation, lookup,
+and paginated listing through the gateway. See the
+[Product Service guide](docs/product-service.md) for local setup and verification.

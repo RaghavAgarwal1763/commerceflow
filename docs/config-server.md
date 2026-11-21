@@ -4,8 +4,7 @@
 
 Centralized configuration separates environment settings from service binaries.
 Future services can fetch settings over HTTP rather than duplicate them in each JAR.
-This increment implements only the server; Product Service files are sample client
-configuration, not an implemented business service.
+Product Service uses the catalog page-size default from its Git-backed configuration.
 
 The server uses Spring Cloud Config's **Git backend**. By default it clones this
 project's existing origin, `https://github.com/RaghavAgarwal1763/commerceflow.git`,
