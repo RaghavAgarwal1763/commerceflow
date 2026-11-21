@@ -2,6 +2,12 @@
 
 This repository is a learning-oriented production-style backend project.
 
+Learning context:
+- The developer has around 2.5 years of experience and is preparing to move
+  from a service-based company to a product-based company.
+- Explain implementation decisions, failure modes, and interview-relevant
+  concepts alongside incremental working code.
+
 Primary stack:
 - Java 21
 - Spring Boot

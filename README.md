@@ -18,4 +18,10 @@ Initial phases:
 7. Resilience
 8. Authentication
 9. Payment
-10. Kafka and event-driven flows# CommerceFlow
+10. Kafka and event-driven flows
+
+Current implementation: Git-backed Config Server with branch/tag/commit labels,
+shared/application/profile configuration, Actuator health, and HTTP integration tests.
+
+See [Config Server learning guide](docs/config-server.md) for setup, runtime flow,
+configuration precedence, failure scenarios, and interview discussion points.
