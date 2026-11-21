@@ -30,3 +30,9 @@ Service discovery: standalone Eureka Server on port `8761`, with dashboard,
 health, and HTTP registration lifecycle tests. Config Server is not registered
 with Eureka; both infrastructure applications start independently.
 See [Eureka learning guide](docs/eureka-server.md) for startup and design decisions.
+
+API Gateway: WebFlux/Netty gateway on port `8080`, loading shared configuration
+from Config Server and using Eureka with Spring Cloud LoadBalancer for the explicit
+`/api/products/**` route. Product Service is not implemented yet, so this route
+returns `503` until an instance is registered. See the
+[API Gateway learning guide](docs/api-gateway.md) for setup, routing, and tests.
