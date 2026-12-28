@@ -70,6 +70,21 @@ class ProductCatalogIT {
     }
 
     @Test
+    void findsOnlyExistingProductsBySku() {
+        CreateProductRequest first = product();
+        CreateProductRequest second = product();
+        createStatus(first);
+        createStatus(second);
+
+        ProductResponse[] found = client().get()
+                .uri("/api/products/by-sku?skus={a},{b},{missing}", first.sku(), second.sku(), "SKU-MISSING")
+                .retrieve().body(ProductResponse[].class);
+
+        assertThat(found).extracting(ProductResponse::sku)
+                .containsExactlyInAnyOrder(first.sku(), second.sku());
+    }
+
+    @Test
     void rejectsInvalidRequestsAndReturnsNotFoundForMissingId() {
         assertThat(createStatus(new CreateProductRequest("bad sku", "", new BigDecimal("1.234")))).isEqualTo(400);
         assertThat(status("/api/products?size=101")).isEqualTo(400);

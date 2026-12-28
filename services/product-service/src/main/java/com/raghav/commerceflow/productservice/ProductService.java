@@ -1,5 +1,10 @@
 package com.raghav.commerceflow.productservice;
 
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -22,6 +27,15 @@ class ProductService {
     public ProductResponse find(long id) {
         return repository.findById(id).map(ProductResponse::from)
                 .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+    /** Returns the products that exist, sorted by SKU; unknown SKUs are simply absent. */
+    @Transactional(readOnly = true)
+    public List<ProductResponse> findBySkus(Collection<String> skus) {
+        return repository.findBySkuIn(Set.copyOf(skus)).stream()
+                .map(ProductResponse::from)
+                .sorted(Comparator.comparing(ProductResponse::sku))
+                .toList();
     }
 
     @Transactional(readOnly = true)
