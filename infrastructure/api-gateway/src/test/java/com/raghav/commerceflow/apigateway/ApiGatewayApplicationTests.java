@@ -33,7 +33,8 @@ class ApiGatewayApplicationTests {
             gateway = SpringApplication.run(ApiGatewayApplication.class,
                     "--server.port=0", "--eureka.client.enabled=false",
                     "--CONFIG_SERVER_URL=" + uri,
-                    "--spring.cloud.discovery.client.simple.instances.product-service[0].uri=" + uri);
+                    "--spring.cloud.discovery.client.simple.instances.product-service[0].uri=" + uri,
+                    "--spring.cloud.discovery.client.simple.instances.inventory-service[0].uri=" + uri);
             port = ((WebServerApplicationContext) gateway).getWebServer().getPort();
         } catch (RuntimeException exception) {
             upstream.close();
@@ -75,6 +76,15 @@ class ApiGatewayApplicationTests {
         assertThat(response.statusCode()).isEqualTo(201);
         assertThat(response.body()).isEqualTo(
                 "POST|/api/products/42?source=gateway|test-value|{\"name\":\"Book\"}");
+    }
+
+    @Test
+    void routesInventoryRequestWithoutRewritingPath() throws Exception {
+        HttpResponse<String> response = send("PUT", "/api/inventory/BOOK-001", "{\"quantity\":5}");
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).isEqualTo("PUT|/api/inventory/BOOK-001|{\"quantity\":5}");
+        assertThat(response.headers().firstValue("X-Upstream")).contains("inventory-fixture");
     }
 
     @Test

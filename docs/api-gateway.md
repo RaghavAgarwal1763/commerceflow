@@ -7,11 +7,12 @@ the gateway matches a route, discovers an instance, and proxies the request to i
 Config Server supplies settings, Eureka supplies instance locations, and Gateway
 forwards traffic. These responsibilities remain separate.
 
-The gateway has one explicit business route:
+The gateway has explicit business routes:
 
 | Incoming path | Target | Forwarded path |
 | --- | --- | --- |
 | `/api/products` or `/api/products/**` | `lb://product-service` | Unchanged |
+| `/api/inventory/**` | `lb://inventory-service` | Unchanged ([Inventory Service](inventory-service.md)) |
 
 The gateway preserves the path and query parameters. Product Service exposes
 `/api/products` directly. The gateway returns `503` until discovery supplies an

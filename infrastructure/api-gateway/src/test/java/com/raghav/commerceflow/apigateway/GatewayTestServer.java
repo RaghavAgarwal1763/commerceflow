@@ -20,6 +20,11 @@ final class GatewayTestServer implements AutoCloseable {
                 ]}
                 """));
         server.createContext("/api/products", GatewayTestServer::productResponse);
+        server.createContext("/api/inventory", exchange -> {
+            exchange.getResponseHeaders().add("X-Upstream", "inventory-fixture");
+            String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            respond(exchange, 200, "text/plain", exchange.getRequestMethod() + "|" + exchange.getRequestURI() + "|" + body);
+        });
         server.start();
     }
 
