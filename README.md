@@ -38,3 +38,10 @@ from Config Server and using Eureka with Spring Cloud LoadBalancer for the expli
 Product Service owns the PostgreSQL catalog and supports product creation, lookup,
 and paginated listing through the gateway. See the
 [Product Service guide](docs/product-service.md) for local setup and verification.
+
+Inventory Service owns stock per SKU in its own PostgreSQL database and is exposed
+through the gateway at `/api/inventory/**`. See the
+[Inventory Service guide](docs/inventory-service.md).
+
+All schema changes and their verification status are tracked in
+[Database changes](docs/database-changes.md).

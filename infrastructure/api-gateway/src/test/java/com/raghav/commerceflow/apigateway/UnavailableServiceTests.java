@@ -22,13 +22,29 @@ class UnavailableServiceTests {
                         "--server.port=0", "--eureka.client.enabled=false",
                         "--CONFIG_SERVER_URL=" + configServer.uri())) {
             int port = ((WebServerApplicationContext) gateway).getWebServer().getPort();
-            HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/products"))
-                    .timeout(Duration.ofSeconds(10)).GET().build();
 
-            HttpResponse<String> response = HttpClient.newHttpClient()
-                    .send(request, HttpResponse.BodyHandlers.ofString());
-
-            assertThat(response.statusCode()).isEqualTo(503);
+            assertThat(status(port, "/api/products")).isEqualTo(503);
         }
+    }
+
+    @Test
+    void inventoryRouteDoesNotFallBackToProductInstances() throws Exception {
+        // Only Product Service is discoverable: the inventory route must not reach it.
+        try (GatewayTestServer upstream = new GatewayTestServer();
+                ConfigurableApplicationContext gateway = SpringApplication.run(ApiGatewayApplication.class,
+                        "--server.port=0", "--eureka.client.enabled=false",
+                        "--CONFIG_SERVER_URL=" + upstream.uri(),
+                        "--spring.cloud.discovery.client.simple.instances.product-service[0].uri=" + upstream.uri())) {
+            int port = ((WebServerApplicationContext) gateway).getWebServer().getPort();
+
+            assertThat(status(port, "/api/inventory/BOOK-001")).isEqualTo(503);
+            assertThat(status(port, "/api/products")).isEqualTo(200);
+        }
+    }
+
+    private static int status(int port, String path) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .timeout(Duration.ofSeconds(10)).GET().build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
     }
 }

@@ -39,6 +39,7 @@
         <module>infrastructure/eureka-server</module>
         <module>infrastructure/api-gateway</module>
         <module>services/product-service</module>
+        <module>services/inventory-service</module>
     </modules>
 
 </project>
