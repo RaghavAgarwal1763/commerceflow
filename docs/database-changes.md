@@ -17,6 +17,7 @@ PostgreSQL integration tests pass against a real database (`-Ppostgres-it verify
 | --- | --- | --- | --- |
 | product-service | `commerceflow_product` | `commerceflow_product` | `PRODUCT_DB_*` / `PRODUCT_IT_DB_*` |
 | inventory-service | `commerceflow_inventory` | `commerceflow_inventory` | `INVENTORY_DB_*` / `INVENTORY_IT_DB_*` |
+| order-service | `commerceflow_order` | `commerceflow_order` | `ORDER_DB_*` / `ORDER_IT_DB_*` |
 
 ## Changelog
 
@@ -24,6 +25,8 @@ PostgreSQL integration tests pass against a real database (`-Ppostgres-it verify
 | --- | --- | --- | --- | --- | --- |
 | 1 | product-service | `V1__create_products.sql` | `products` table: identity `id`, `sku` with `uk_products_sku` unique constraint, `price NUMERIC(12,2)` with `price >= 0` check | Catalog storage; the named unique constraint decides concurrent duplicate SKUs (`409`) | ⏳ Pending |
 | 2 | inventory-service | `V1__create_inventory_items.sql` | New database. `inventory_items` table: `sku VARCHAR(64)` primary key, `quantity INTEGER` with `quantity >= 0` check | Stock per SKU; SKU primary key lets `INSERT ... ON CONFLICT` upsert atomically | ⏳ Pending |
+| 3 | product-service | — (no migration) | New query `findBySkuIn` (`WHERE sku IN (...)`) | Batch lookup for Order Service; served by the existing `uk_products_sku` index | ⏳ Pending |
+| 4 | order-service | `V1__create_orders.sql` | New database. `orders` (identity `id`, `status` check `PENDING`, `total_amount NUMERIC(19,2)`, `created_at TIMESTAMPTZ`) and `order_lines` (FK `fk_order_lines_order`, unique `(order_id, sku)`, snapshot `product_name`/`unit_price`, `quantity > 0`) | Store priced orders; the unique index also serves lookups by `order_id` (PostgreSQL does not index FKs automatically) | ⏳ Pending |
 
 ## Verify on a PostgreSQL machine
 
@@ -34,6 +37,8 @@ $env:PRODUCT_IT_DB_URL = 'jdbc:postgresql://localhost:5432/commerceflow_product_
 $env:PRODUCT_IT_DB_USERNAME = '<role>'
 $env:INVENTORY_IT_DB_URL = 'jdbc:postgresql://localhost:5432/commerceflow_inventory_it'
 $env:INVENTORY_IT_DB_USERNAME = '<role>'
+$env:ORDER_IT_DB_URL = 'jdbc:postgresql://localhost:5432/commerceflow_order_it'
+$env:ORDER_IT_DB_USERNAME = '<role>'
 # Set *_IT_DB_PASSWORD too if the role needs one.
 mvn -Ppostgres-it verify
 ```
