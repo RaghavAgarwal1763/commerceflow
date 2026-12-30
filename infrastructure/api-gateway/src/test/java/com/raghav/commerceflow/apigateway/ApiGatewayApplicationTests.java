@@ -36,6 +36,7 @@ class ApiGatewayApplicationTests {
                     "--spring.cloud.discovery.client.simple.instances.product-service[0].uri=" + uri,
                     "--spring.cloud.discovery.client.simple.instances.inventory-service[0].uri=" + uri,
                     "--spring.cloud.discovery.client.simple.instances.order-service[0].uri=" + uri);
+                    "--spring.cloud.discovery.client.simple.instances.inventory-service[0].uri=" + uri);
             port = ((WebServerApplicationContext) gateway).getWebServer().getPort();
         } catch (RuntimeException exception) {
             upstream.close();
