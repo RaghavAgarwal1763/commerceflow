@@ -1,10 +1,14 @@
 package com.raghav.commerceflow.productservice;
 
 import java.net.URI;
+import java.util.List;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +36,13 @@ class ProductController {
     @GetMapping("/{id}")
     ProductResponse find(@PathVariable @Min(1) long id) {
         return service.find(id);
+    }
+
+    /** Batch lookup for other services: one call instead of one call per SKU. */
+    @GetMapping("/by-sku")
+    List<ProductResponse> findBySkus(
+            @RequestParam @NotEmpty @Size(max = 50) List<@NotBlank @Size(max = 64) String> skus) {
+        return service.findBySkus(skus);
     }
 
     @GetMapping

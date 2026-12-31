@@ -9,6 +9,13 @@ The service runs on port `8081` by default.
 | `POST /api/products` with `sku`, `name`, and numeric `price` | `201 Created` with a relative `Location` and a product DTO |
 | `GET /api/products/{id}` | `200 OK` with a product DTO |
 | `GET /api/products?page=0&size=20` | `200 OK` with items and pagination metadata |
+| `GET /api/products/by-sku?skus=A,B,C` | `200 OK` with the products that exist, sorted by SKU |
+
+The by-SKU lookup is for other services (Order Service) and accepts 1–50 SKUs. Unknown
+SKUs are omitted rather than causing an error; the caller decides what a missing SKU
+means. One batch call replaces one call per order line (the network form of the N+1
+problem). The `WHERE sku IN (...)` query uses the `uk_products_sku` unique index, so no
+schema change was needed.
 
 SKUs are case-sensitive and use letters, digits, dots, underscores, or hyphens,
 starting with a letter or digit. Prices are nonnegative decimal amounts with up to
@@ -68,6 +75,12 @@ An unavailable Config Server or PostgreSQL can prevent startup. Gateway returns
 `503` when discovery has no Product Service instance. This increment has no
 authentication, stock tracking, product update/delete, or multi-currency support.
 
+## Web-layer tests
+
+`ProductControllerTest` (`@WebMvcTest`) runs in the default build with a mocked
+`ProductService`. It covers create, lookup, by-SKU, validation, and Problem Details
+without PostgreSQL, Config Server or Eureka.
+
 ## PostgreSQL integration tests
 
 Set `PRODUCT_IT_DB_URL`, `PRODUCT_IT_DB_USERNAME`, and, if needed,
@@ -80,5 +93,5 @@ mvn -pl services/product-service -am -Ppostgres-it verify
 
 The tests start the real HTTP application with PostgreSQL and isolate it from
 Config Server and Eureka. They cover create/read, concurrent duplicate SKU,
-pagination, validation, and missing products. Without the `postgres-it` profile,
+pagination, by-SKU lookup, validation, and missing products. Without the `postgres-it` profile,
 the default Maven build requires no live database.

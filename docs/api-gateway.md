@@ -13,6 +13,7 @@ The gateway has explicit business routes:
 | --- | --- | --- |
 | `/api/products` or `/api/products/**` | `lb://product-service` | Unchanged |
 | `/api/inventory/**` | `lb://inventory-service` | Unchanged ([Inventory Service](inventory-service.md)) |
+| `/api/orders` or `/api/orders/**` | `lb://order-service` | Unchanged ([Order Service](order-service.md)) |
 
 The gateway preserves the path and query parameters. Product Service exposes
 `/api/products` directly. The gateway returns `503` until discovery supplies an

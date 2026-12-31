@@ -43,5 +43,9 @@ Inventory Service owns stock per SKU in its own PostgreSQL database and is expos
 through the gateway at `/api/inventory/**`. See the
 [Inventory Service guide](docs/inventory-service.md).
 
+Order Service prices orders through a load-balanced call to Product Service and stores
+them, with a price snapshot, in its own database; it is exposed at `/api/orders/**`.
+Stock is not reserved yet. See the [Order Service guide](docs/order-service.md).
+
 All schema changes and their verification status are tracked in
 [Database changes](docs/database-changes.md).
